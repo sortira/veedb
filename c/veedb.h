@@ -31,9 +31,14 @@ veedb_vector* init_veedb_vector(int length, char tag[VEEDB_MAX_STRING]) {
 
 /**
  * Function which calculates and returns the magnitude of a veedb vector.
- * 
+ * returns negative 1 as magnitude when pointer is NULL
  */
 float magnitude(veedb_vector* vector) {
     if(vector == NULL) return -1.0f;
+    if(vector->buffer == NULL) return -1.0f;
+    float sum_of_squares = 0.0f;
+    for(int iterator = 0; iterator < vector->length; iterator++)
+        sum_of_squares += pow(vector->buffer[iterator], 2.0f);
+    return sqrt(sum_of_squares);
 }
 #endif
